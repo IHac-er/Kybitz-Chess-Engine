@@ -6,6 +6,8 @@ def evaluate_board(board):
 
     return white_piece_count - black_piece_count
 
+
+# Testing 
 def main():
     board = chess.Board() 
     print(evaluate_board(board))
