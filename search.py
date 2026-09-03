@@ -57,7 +57,7 @@ def minimax(board, depth):
 
 # Testing    
 def main(): 
-    board = chess.Board("rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1") 
+    board = chess.Board() 
     print(find_best_move(board))
 
 if __name__ == "__main__":
