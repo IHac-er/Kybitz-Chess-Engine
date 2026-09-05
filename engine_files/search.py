@@ -10,7 +10,7 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
 
     for move in board.legal_moves: 
         board.push(move)
-        move_score = minimax(board, depth - 1, node_count)
+        move_score = alpha_beta(board, depth - 1, node_count)
         board.pop()
 
         if log_moves:
@@ -30,7 +30,13 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
 
     return best_move
 
-def minimax(board, depth, node_count):
+def alpha_beta(
+        board, 
+        depth,
+        node_count, 
+        alpha=float("-inf"),
+        beta=float("inf"), 
+    ):
     node_count[0] += 1 
 
     if board.is_game_over():
@@ -44,10 +50,22 @@ def minimax(board, depth, node_count):
 
         for move in board.legal_moves:
             board.push(move)
-            current_move_score = minimax(board, depth - 1, node_count)
+
+            current_move_score = alpha_beta(
+                board, 
+                depth - 1, 
+                node_count, 
+                alpha, 
+                beta
+            )
+
             board.pop() 
 
             maximum_score_seen = max(maximum_score_seen, current_move_score)
+            alpha = max(alpha, maximum_score_seen)
+
+            if beta <= alpha: 
+                break 
 
         return maximum_score_seen
 
@@ -56,9 +74,21 @@ def minimax(board, depth, node_count):
 
         for move in board.legal_moves: 
             board.push(move)
-            current_move_score = minimax(board, depth - 1, node_count)
+
+            current_move_score = alpha_beta(
+                board, 
+                depth - 1, 
+                node_count, 
+                alpha, 
+                beta
+            )
+
             board.pop() 
 
             minimum_score_seen = min(minimum_score_seen, current_move_score)
+            beta = min(beta, minimum_score_seen)
+
+            if beta <= alpha: 
+                break
 
         return minimum_score_seen
