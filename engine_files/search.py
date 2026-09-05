@@ -2,16 +2,19 @@ import chess
 
 from engine_files.evaluation import evaluate_board
 
-def find_best_move(board, depth=2):
+def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
     best_move = None
     best_score = float('inf') if board.turn == chess.BLACK else float('-inf')
 
+    node_count = [0]
+
     for move in board.legal_moves: 
         board.push(move)
-        move_score = minimax(board, depth - 1)
+        move_score = minimax(board, depth - 1, node_count)
         board.pop()
 
-        print(f"{move} -> {move_score}")
+        if log_moves:
+            print(f"{move} -> {move_score}")
 
         if board.turn == chess.BLACK: 
             if move_score < best_score:
@@ -22,9 +25,14 @@ def find_best_move(board, depth=2):
                 best_score = move_score
                 best_move = move 
 
+    if log_nodes: 
+        print(f"Nodes searched: {node_count[0]}")
+
     return best_move
 
-def minimax(board, depth):
+def minimax(board, depth, node_count):
+    node_count[0] += 1 
+
     if board.is_game_over():
         return evaluate_board(board)
 
@@ -36,7 +44,7 @@ def minimax(board, depth):
 
         for move in board.legal_moves:
             board.push(move)
-            current_move_score = minimax(board, depth - 1)
+            current_move_score = minimax(board, depth - 1, node_count)
             board.pop() 
 
             maximum_score_seen = max(maximum_score_seen, current_move_score)
@@ -48,7 +56,7 @@ def minimax(board, depth):
 
         for move in board.legal_moves: 
             board.push(move)
-            current_move_score = minimax(board, depth - 1)
+            current_move_score = minimax(board, depth - 1, node_count)
             board.pop() 
 
             minimum_score_seen = min(minimum_score_seen, current_move_score)
