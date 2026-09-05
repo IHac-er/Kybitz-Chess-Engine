@@ -1,5 +1,6 @@
 import chess 
 
+MATE_SCORE = 100_000
 PIECE_VALUES = {
     chess.PAWN: 100, 
     chess.KNIGHT: 320, 
@@ -31,13 +32,16 @@ def material_score(board):
     return score 
 
 def evaluate_board(board):
+    if board.is_checkmate():
+        if board.turn == chess.WHITE: 
+            return -MATE_SCORE
+        else: 
+            return MATE_SCORE
+
+    if board.is_stalemate():
+        return 0 
+
+    if board.is_insufficient_material():
+        return 0 
+    
     return material_score(board)
-
-
-# Testing 
-def main():
-    board = chess.Board() 
-    print(evaluate_board(board))
-
-if __name__ == "__main__":
-    main() 

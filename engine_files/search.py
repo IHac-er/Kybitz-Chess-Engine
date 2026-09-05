@@ -1,6 +1,6 @@
 import chess
 
-from evaluation import evaluate_board
+from engine_files.evaluation import evaluate_board
 
 def find_best_move(board, depth=2):
     best_move = None
@@ -54,11 +54,3 @@ def minimax(board, depth):
             minimum_score_seen = min(minimum_score_seen, current_move_score)
 
         return minimum_score_seen
-
-# Testing    
-def main(): 
-    board = chess.Board() 
-    print(find_best_move(board))
-
-if __name__ == "__main__":
-    main()

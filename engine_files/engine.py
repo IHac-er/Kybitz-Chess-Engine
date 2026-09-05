@@ -1,7 +1,7 @@
 import chess
 import time 
 
-from search import find_best_move
+from engine_files.search import find_best_move
 
 def main():
     while True: 
