@@ -1,6 +1,6 @@
 import chess
 
-from engine_files.evaluation import evaluate_board
+from engine_files.evaluation import evaluate_board, PIECE_VALUES
 
 def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
     best_move = None
@@ -8,9 +8,9 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
 
     node_count = [0]
 
-    for move in order_moves(board): 
+    for move in _order_moves(board): 
         board.push(move)
-        move_score = alpha_beta(board, depth - 1, node_count)
+        move_score = _alpha_beta(board, depth - 1, node_count)
         board.pop()
 
         if log_moves:
@@ -30,7 +30,7 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
 
     return best_move
 
-def alpha_beta(
+def _alpha_beta(
         board, 
         depth,
         node_count, 
@@ -48,10 +48,10 @@ def alpha_beta(
     if board.turn == chess.WHITE: 
         maximum_score_seen = float('-inf')
 
-        for move in order_moves(board):
+        for move in _order_moves(board):
             board.push(move)
 
-            current_move_score = alpha_beta(
+            current_move_score = _alpha_beta(
                 board, 
                 depth - 1, 
                 node_count, 
@@ -72,10 +72,10 @@ def alpha_beta(
     else: 
         minimum_score_seen = float('inf')
 
-        for move in order_moves(board): 
+        for move in _order_moves(board): 
             board.push(move)
 
-            current_move_score = alpha_beta(
+            current_move_score = _alpha_beta(
                 board, 
                 depth - 1, 
                 node_count, 
@@ -93,7 +93,7 @@ def alpha_beta(
 
         return minimum_score_seen
 
-def order_moves(board):
+def _order_moves(board):
     captures = [] 
     quiet_moves = [] 
 
@@ -103,4 +103,25 @@ def order_moves(board):
         else: 
             quiet_moves.append(move)
 
+    captures.sort(
+        key=lambda move: _capture_score(board, move),
+        reverse=True
+    )
+
     return captures + quiet_moves
+
+def _capture_score(board, move):
+    attacker_value = PIECE_VALUES.get(
+        board.piece_type_at(move.from_square),
+        0,
+    )
+
+    if board.is_en_passant(move):
+        victim_value = PIECE_VALUES[chess.PAWN]
+    else: 
+        victim_value = PIECE_VALUES.get(
+            board.piece_type_at(move.to_square),
+            0,
+        )
+
+    return victim_value - attacker_value

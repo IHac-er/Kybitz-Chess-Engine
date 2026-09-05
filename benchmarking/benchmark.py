@@ -18,6 +18,11 @@ BENCHMARK_POSITIONS = [
         "fen" : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
         "depths" : [2, 3, 4],
     },
+    {
+        "name": "tactical_capture_position",
+        "fen": "2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34",
+        "depths": [2, 3, 4],
+    },
 ]
 
 def extract_node_count(output):
