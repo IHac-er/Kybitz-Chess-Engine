@@ -8,7 +8,7 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
 
     node_count = [0]
 
-    for move in board.legal_moves: 
+    for move in order_moves(board): 
         board.push(move)
         move_score = alpha_beta(board, depth - 1, node_count)
         board.pop()
@@ -48,7 +48,7 @@ def alpha_beta(
     if board.turn == chess.WHITE: 
         maximum_score_seen = float('-inf')
 
-        for move in board.legal_moves:
+        for move in order_moves(board):
             board.push(move)
 
             current_move_score = alpha_beta(
@@ -72,7 +72,7 @@ def alpha_beta(
     else: 
         minimum_score_seen = float('inf')
 
-        for move in board.legal_moves: 
+        for move in order_moves(board): 
             board.push(move)
 
             current_move_score = alpha_beta(
@@ -92,3 +92,15 @@ def alpha_beta(
                 break
 
         return minimum_score_seen
+
+def order_moves(board):
+    captures = [] 
+    quiet_moves = [] 
+
+    for move in board.legal_moves:
+        if board.is_capture(move):
+            captures.append(move)
+        else: 
+            quiet_moves.append(move)
+
+    return captures + quiet_moves
