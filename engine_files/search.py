@@ -94,21 +94,14 @@ def _alpha_beta(
         return minimum_score_seen
 
 def _order_moves(board):
-    captures = [] 
-    quiet_moves = [] 
+    moves = list(board.legal_moves)
 
-    for move in board.legal_moves:
-        if board.is_capture(move):
-            captures.append(move)
-        else: 
-            quiet_moves.append(move)
-
-    captures.sort(
-        key=lambda move: _capture_score(board, move),
+    moves.sort(
+        key=lambda move: _move_order_score(board, move),
         reverse=True
     )
 
-    return captures + quiet_moves
+    return moves
 
 def _capture_score(board, move):
     attacker_value = PIECE_VALUES.get(
@@ -125,3 +118,17 @@ def _capture_score(board, move):
         )
 
     return victim_value - attacker_value
+
+def _move_order_score(board, move):
+    score = 0 
+
+    if board.is_capture(move):
+        score += _capture_score(board, move)
+
+    if move.promotion:
+        score += 1000 
+
+    if board.gives_check(move):
+        score += 500 
+
+    return score

@@ -37,3 +37,9 @@ timestamp,position,fen,side_to_move,depth,best_move,time_seconds,nodes,nodes_per
 2026-09-05T23:31:30.809595+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,2,h7g8,0.103052,1564,15176.80
 2026-09-05T23:31:31.444352+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,3,h7g8,0.628662,7823,12443.90
 2026-09-05T23:31:33.355513+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,4,h7g8,1.915604,27361,14283.22
+2026-09-06T21:52:12.410977+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,2,g1h3,0.050815,420,8265.32
+2026-09-06T21:52:12.596208+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,3,g1h3,0.193602,1298,6704.49
+2026-09-06T21:52:13.788376+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,4,g1h3,1.188957,14718,12378.91
+2026-09-06T21:52:13.896670+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,2,h7g8,0.099651,1564,15694.82
+2026-09-06T21:52:15.012439+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,3,h7g8,1.122053,4066,3623.71
+2026-09-06T21:52:16.923412+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,4,h7g8,1.915116,13142,6862.25
