@@ -2,11 +2,15 @@ import chess
 
 from engine_files.evaluation import evaluate_board, PIECE_VALUES
 
+INF = float("inf")
+
 def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
     best_move = None
-    best_score = float('inf') if board.turn == chess.BLACK else float('-inf')
+    best_score = INF if board.turn == chess.BLACK else -INF
 
     node_count = [0]
+
+    is_black_to_move = board.turn == chess.BLACK
 
     for move in _order_moves(board): 
         board.push(move)
@@ -16,7 +20,7 @@ def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
         if log_moves:
             print(f"{move} -> {move_score}")
 
-        if board.turn == chess.BLACK: 
+        if is_black_to_move: 
             if move_score < best_score:
                 best_score = move_score 
                 best_move = move
@@ -34,19 +38,16 @@ def _alpha_beta(
         board, 
         depth,
         node_count, 
-        alpha=float("-inf"),
-        beta=float("inf"), 
+        alpha=-INF,
+        beta=INF, 
     ):
     node_count[0] += 1 
 
-    if board.is_game_over():
-        return evaluate_board(board)
-
-    if depth == 0: 
+    if depth == 0 or board.is_game_over(): 
         return evaluate_board(board)
 
     if board.turn == chess.WHITE: 
-        maximum_score_seen = float('-inf')
+        maximum_score_seen = -INF
 
         for move in _order_moves(board):
             board.push(move)
@@ -61,6 +62,12 @@ def _alpha_beta(
 
             board.pop() 
 
+            # if current_move_score > maximum_score_seen:
+            #     maximum_score_seen = current_move_score
+
+            #     if maximum_score_seen > alpha: 
+            #         alpha = maximum_score_seen
+
             maximum_score_seen = max(maximum_score_seen, current_move_score)
             alpha = max(alpha, maximum_score_seen)
 
@@ -70,7 +77,7 @@ def _alpha_beta(
         return maximum_score_seen
 
     else: 
-        minimum_score_seen = float('inf')
+        minimum_score_seen = INF
 
         for move in _order_moves(board): 
             board.push(move)
@@ -85,6 +92,11 @@ def _alpha_beta(
 
             board.pop() 
 
+            # if current_move_score < minimum_score_seen:
+            #     minimum_score_seen = current_move_score
+
+            #     if minimum_score_seen < beta: 
+            #         beta = minimum_score_seen
             minimum_score_seen = min(minimum_score_seen, current_move_score)
             beta = min(beta, minimum_score_seen)
 
@@ -94,6 +106,11 @@ def _alpha_beta(
         return minimum_score_seen
 
 def _order_moves(board):
+    # return sorted(
+    #     board.legal_moves, 
+    #     key=lambda move: _move_order_score(board, move),
+    #     reverse=True,
+    # )
     moves = list(board.legal_moves)
 
     moves.sort(
@@ -109,13 +126,12 @@ def _capture_score(board, move):
         0,
     )
 
-    if board.is_en_passant(move):
-        victim_value = PIECE_VALUES[chess.PAWN]
-    else: 
-        victim_value = PIECE_VALUES.get(
-            board.piece_type_at(move.to_square),
-            0,
-        )
+    victim = board.piece_type_at(move.to_square)
+
+    if victim is None:
+        victim = chess.PAWN
+
+    victim_value = PIECE_VALUES[victim]
 
     return victim_value - attacker_value
 

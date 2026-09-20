@@ -10,36 +10,17 @@ PIECE_VALUES = {
 }
 
 def material_score(board):
-    wp = len(board.pieces(chess.PAWN, chess.WHITE))
-    bp = len(board.pieces(chess.PAWN, chess.BLACK))
-    wn = len(board.pieces(chess.KNIGHT, chess.WHITE))
-    bn = len(board.pieces(chess.KNIGHT, chess.BLACK))
-    wb = len(board.pieces(chess.BISHOP, chess.WHITE))
-    bb = len(board.pieces(chess.BISHOP, chess.BLACK))
-    wr = len(board.pieces(chess.ROOK, chess.WHITE))
-    br = len(board.pieces(chess.ROOK, chess.BLACK))
-    wq = len(board.pieces(chess.QUEEN, chess.WHITE))
-    bq = len(board.pieces(chess.QUEEN, chess.BLACK))
-
-    score = (
-        PIECE_VALUES[chess.PAWN]*(wp-bp) + 
-        PIECE_VALUES[chess.KNIGHT]*(wn-bn) + 
-        PIECE_VALUES[chess.BISHOP]*(wb-bb) + 
-        PIECE_VALUES[chess.ROOK]*(wr-br) + 
-        PIECE_VALUES[chess.QUEEN]*(wq-bq)
+    return sum(
+        v * (chess.popcount(board.pieces_mask(pt, chess.WHITE))
+             - chess.popcount(board.pieces_mask(pt, chess.BLACK)))
+        for pt, v in PIECE_VALUES.items()
     )
 
-    return score 
-
 def evaluate_board(board):
-    if board.is_checkmate():
-        if board.turn == chess.WHITE: 
-            return -MATE_SCORE
-        else: 
-            return MATE_SCORE
-
-    if board.is_stalemate():
-        return 0 
+    if not any(board.generate_legal_moves()):
+        if not board.is_check():
+            return 0 
+        return -MATE_SCORE if board.turn == chess.WHITE else MATE_SCORE
 
     if board.is_insufficient_material():
         return 0 

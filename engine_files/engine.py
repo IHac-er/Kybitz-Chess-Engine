@@ -13,9 +13,9 @@ def main():
             print("Invalid FEN")
             continue 
 
-        start = time.time()
+        start = time.perf_counter()
         move = find_best_move(board)
-        print(f"{move}, Time: {time.time() - start:.2f}s")
+        print(f"{move}, Time: {time.perf_counter() - start:.2f}s")
 
 if __name__ == "__main__":
     main()
