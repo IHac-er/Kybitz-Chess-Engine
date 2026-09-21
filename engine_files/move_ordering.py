@@ -2,7 +2,7 @@ import chess
 
 from engine_files.constants import PIECE_VALUES
 
-def order_moves(board):
+def order_moves(board: chess.Board) -> list[chess.Move]:
     # return sorted(
     #     board.legal_moves, 
     #     key=lambda move: _move_order_score(board, move),
@@ -17,7 +17,7 @@ def order_moves(board):
 
     return moves
 
-def _capture_score(board, move):
+def _capture_score(board: chess.Board, move: chess.Move) -> int:
     attacker_value = PIECE_VALUES.get(
         board.piece_type_at(move.from_square),
         0,
@@ -32,7 +32,7 @@ def _capture_score(board, move):
 
     return victim_value - attacker_value
 
-def _move_order_score(board, move):
+def _move_order_score(board: chess.Board, move: chess.Move) -> int:
     score = 0 
 
     if board.is_capture(move):

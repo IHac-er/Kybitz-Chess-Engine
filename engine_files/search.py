@@ -19,17 +19,17 @@ class Searcher:
         evaluator: Evaluator,
         log: Callable[[str], None],
         config: SearchConfig = SearchConfig(),      
-    ):
+    ) -> None:
         self.config = config 
         self._log = log
-        self.nodes = 0
+        self.nodes: int = 0
 
         self._evaluate = evaluator.evaluate
         
 
-    def find_best_move(self, board):
+    def find_best_move(self, board: chess.Board) -> chess.Move | None:
         self.nodes = 0
-        best_move = None
+        best_move: chess.Move | None = None
 
         is_black_to_move = board.turn == chess.BLACK
         best_score = INF if is_black_to_move else -INF
@@ -58,11 +58,11 @@ class Searcher:
 
     def _alpha_beta(
             self,
-            board, 
-            depth,
-            alpha=-INF,
-            beta=INF, 
-        ):
+            board: chess.Board, 
+            depth: int,
+            alpha: float = -INF,
+            beta: float = INF, 
+        ) -> float:
 
         self.nodes += 1 
 

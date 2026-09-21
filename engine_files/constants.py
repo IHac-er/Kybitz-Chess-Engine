@@ -1,8 +1,8 @@
 import chess
 
-MATE_SCORE = 100_000
+MATE_SCORE: int = 100_000
 
-PIECE_VALUES = {
+PIECE_VALUES: dict[chess.PieceType, int] = {
     chess.PAWN: 100, 
     chess.KNIGHT: 320, 
     chess.BISHOP: 330, 
