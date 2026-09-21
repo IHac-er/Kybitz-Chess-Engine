@@ -1,9 +1,7 @@
 import chess
 import time 
 
-from engine_files.core import Engine
-from engine_files.evaluation import MaterialEvaluator
-from engine_files.search import Searcher, SearchConfig
+from engine_files import Engine, MaterialEvaluator, Searcher, SearchConfig
 
 def read_board() -> chess.Board: 
     while True: 
