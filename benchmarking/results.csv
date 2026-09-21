@@ -121,3 +121,15 @@ timestamp,position,fen,side_to_move,depth,best_move,time_seconds,nodes,nodes_per
 2026-09-21T01:49:25.019397+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,2,h7g8,0.082944,1564,18856.14
 2026-09-21T01:49:26.344433+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,3,h7g8,1.322348,4066,3074.83
 2026-09-21T01:49:28.063565+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,4,h7g8,1.727421,13142,7607.87
+2026-09-21T13:28:44.738241+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,2,g1h3,0.016512,0,0.00
+2026-09-21T13:28:44.882375+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,3,g1h3,0.155271,0,0.00
+2026-09-21T13:28:45.634087+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,4,g1h3,0.741611,0,0.00
+2026-09-21T13:28:45.706288+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,2,h7g8,0.066825,0,0.00
+2026-09-21T13:28:46.953162+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,3,h7g8,1.253661,0,0.00
+2026-09-21T13:28:48.643923+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,4,h7g8,1.690366,0,0.00
+2026-09-21T13:32:49.192607+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,2,g1h3,0.016844,420,24933.95
+2026-09-21T13:32:49.361375+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,3,g1h3,0.156731,1298,8281.70
+2026-09-21T13:32:50.112551+05:30,starting_position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,white,4,g1h3,0.748725,14718,19657.43
+2026-09-21T13:32:50.182687+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,2,h7g8,0.069646,1564,22456.42
+2026-09-21T13:32:51.418688+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,3,h7g8,1.237726,4066,3285.06
+2026-09-21T13:32:53.139927+05:30,tactical_capture_position,2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34,white,4,h7g8,1.717399,13142,7652.27

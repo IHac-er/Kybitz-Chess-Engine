@@ -4,106 +4,116 @@ from engine_files.evaluation import evaluate_board, PIECE_VALUES
 
 INF = float("inf")
 
-def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
-    best_move = None
-    best_score = INF if board.turn == chess.BLACK else -INF
+class Searcher: 
+    def __init__(self, depth=2, log_moves=False, log_nodes=False):
+        self.depth = depth
+        self.log_moves = log_moves
+        self.log_nodes = log_nodes
+        self.nodes = 0
 
-    node_count = [0]
+    def find_best_move(self, board):
+        self.nodes = 0
+        best_move = None
+        best_score = INF if board.turn == chess.BLACK else -INF
 
-    is_black_to_move = board.turn == chess.BLACK
-
-    for move in _order_moves(board): 
-        board.push(move)
-        move_score = _alpha_beta(board, depth - 1, node_count)
-        board.pop()
-
-        if log_moves:
-            print(f"{move} -> {move_score}")
-
-        if is_black_to_move: 
-            if move_score < best_score:
-                best_score = move_score 
-                best_move = move
-        else: 
-            if move_score > best_score:
-                best_score = move_score
-                best_move = move 
-
-    if log_nodes: 
-        print(f"Nodes searched: {node_count[0]}")
-
-    return best_move
-
-def _alpha_beta(
-        board, 
-        depth,
-        node_count, 
-        alpha=-INF,
-        beta=INF, 
-    ):
-    node_count[0] += 1 
-
-    if depth == 0 or board.is_game_over(): 
-        return evaluate_board(board)
-
-    if board.turn == chess.WHITE: 
-        maximum_score_seen = -INF
-
-        for move in _order_moves(board):
-            board.push(move)
-
-            current_move_score = _alpha_beta(
-                board, 
-                depth - 1, 
-                node_count, 
-                alpha, 
-                beta
-            )
-
-            board.pop() 
-
-            # if current_move_score > maximum_score_seen:
-            #     maximum_score_seen = current_move_score
-
-            #     if maximum_score_seen > alpha: 
-            #         alpha = maximum_score_seen
-
-            maximum_score_seen = max(maximum_score_seen, current_move_score)
-            alpha = max(alpha, maximum_score_seen)
-
-            if beta <= alpha: 
-                break 
-
-        return maximum_score_seen
-
-    else: 
-        minimum_score_seen = INF
+        is_black_to_move = board.turn == chess.BLACK
 
         for move in _order_moves(board): 
             board.push(move)
+            move_score = self._alpha_beta(board, self.depth - 1)
+            board.pop()
 
-            current_move_score = _alpha_beta(
-                board, 
-                depth - 1, 
-                node_count, 
-                alpha, 
-                beta
-            )
+            if self.log_moves:
+                print(f"{move} -> {move_score}")
 
-            board.pop() 
+            if is_black_to_move: 
+                if move_score < best_score:
+                    best_score = move_score 
+                    best_move = move
+            else: 
+                if move_score > best_score:
+                    best_score = move_score
+                    best_move = move 
 
-            # if current_move_score < minimum_score_seen:
-            #     minimum_score_seen = current_move_score
+        if self.log_nodes: 
+            print(f"Nodes searched: {self.nodes}")
 
-            #     if minimum_score_seen < beta: 
-            #         beta = minimum_score_seen
-            minimum_score_seen = min(minimum_score_seen, current_move_score)
-            beta = min(beta, minimum_score_seen)
+        return best_move
 
-            if beta <= alpha: 
-                break
+    def _alpha_beta(
+            self,
+            board, 
+            depth,
+            alpha=-INF,
+            beta=INF, 
+        ):
 
-        return minimum_score_seen
+        self.nodes += 1 
+
+        if depth == 0 or board.is_game_over(): 
+            return evaluate_board(board)
+
+        if board.turn == chess.WHITE: 
+            maximum_score_seen = -INF
+
+            for move in _order_moves(board):
+                board.push(move)
+
+                current_move_score = self._alpha_beta(
+                    board, 
+                    depth - 1, 
+                    alpha, 
+                    beta
+                )
+
+                board.pop() 
+
+                # if current_move_score > maximum_score_seen:
+                #     maximum_score_seen = current_move_score
+
+                #     if maximum_score_seen > alpha: 
+                #         alpha = maximum_score_seen
+
+                maximum_score_seen = max(maximum_score_seen, current_move_score)
+                alpha = max(alpha, maximum_score_seen)
+
+                if beta <= alpha: 
+                    break 
+
+            return maximum_score_seen
+
+        else: 
+            minimum_score_seen = INF
+
+            for move in _order_moves(board): 
+                board.push(move)
+
+                current_move_score = self._alpha_beta(
+                    board, 
+                    depth - 1, 
+                    alpha, 
+                    beta
+                )
+
+                board.pop() 
+
+                # if current_move_score < minimum_score_seen:
+                #     minimum_score_seen = current_move_score
+
+                #     if minimum_score_seen < beta: 
+                #         beta = minimum_score_seen
+                minimum_score_seen = min(minimum_score_seen, current_move_score)
+                beta = min(beta, minimum_score_seen)
+
+                if beta <= alpha: 
+                    break
+
+            return minimum_score_seen
+
+
+# --- Backward compatibility wrapper for engine.py and benchmarking.py ---# 
+def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
+    return Searcher(depth, log_moves, log_nodes).find_best_move(board)
 
 def _order_moves(board):
     # return sorted(
