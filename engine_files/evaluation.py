@@ -29,6 +29,3 @@ class MaterialEvaluator:
             )
             for piece_type, value in PIECE_VALUES.items()
         )
-
-# --- Backward compatibility alias --- # 
-evaluate_board = MaterialEvaluator().evaluate

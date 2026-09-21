@@ -116,7 +116,7 @@ class Searcher:
                 # if score < min_best:
                 #     min_best = score
 
-                #     if min_best < score: 
+                #     if min_best < beta: 
                 #         beta = min_best
 
                 min_best = min(min_best, score)
@@ -126,16 +126,3 @@ class Searcher:
                     break
 
             return min_best
-
-
-# --- Backward compatibility wrapper for engine.py and benchmarking.py and tests ---# 
-def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
-    return Searcher(
-        evaluator=MaterialEvaluator(),
-        log=print,
-        config=SearchConfig(
-            depth=depth,
-            log_moves=log_moves,
-            log_nodes=log_nodes,
-        ),
-    ).find_best_move(board)
