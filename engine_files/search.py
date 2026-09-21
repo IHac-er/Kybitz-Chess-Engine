@@ -70,12 +70,12 @@ class Searcher:
             return self._evaluate(board)
 
         if board.turn == chess.WHITE: 
-            maximum_score_seen = -INF
+            max_best = -INF
 
             for move in order_moves(board):
                 board.push(move)
 
-                current_move_score = self._alpha_beta(
+                score = self._alpha_beta(
                     board, 
                     depth - 1, 
                     alpha, 
@@ -84,27 +84,27 @@ class Searcher:
 
                 board.pop() 
 
-                # if current_move_score > maximum_score_seen:
-                #     maximum_score_seen = current_move_score
+                # if score > max_best:
+                #     max_best = score
 
-                #     if maximum_score_seen > alpha: 
-                #         alpha = maximum_score_seen
+                #     if max_best > alpha: 
+                #         alpha = max_best
 
-                maximum_score_seen = max(maximum_score_seen, current_move_score)
-                alpha = max(alpha, maximum_score_seen)
+                max_best = max(max_best, score)
+                alpha = max(alpha, max_best)
 
                 if beta <= alpha: 
                     break 
 
-            return maximum_score_seen
+            return max_best
 
         else: 
-            minimum_score_seen = INF
+            min_best = INF
 
             for move in order_moves(board): 
                 board.push(move)
 
-                current_move_score = self._alpha_beta(
+                score = self._alpha_beta(
                     board, 
                     depth - 1, 
                     alpha, 
@@ -113,18 +113,19 @@ class Searcher:
 
                 board.pop() 
 
-                # if current_move_score < minimum_score_seen:
-                #     minimum_score_seen = current_move_score
+                # if score < min_best:
+                #     min_best = score
 
-                #     if minimum_score_seen < beta: 
-                #         beta = minimum_score_seen
-                minimum_score_seen = min(minimum_score_seen, current_move_score)
-                beta = min(beta, minimum_score_seen)
+                #     if min_best < score: 
+                #         beta = min_best
+
+                min_best = min(min_best, score)
+                beta = min(beta, min_best)
 
                 if beta <= alpha: 
                     break
 
-            return minimum_score_seen
+            return min_best
 
 
 # --- Backward compatibility wrapper for engine.py and benchmarking.py and tests ---# 
