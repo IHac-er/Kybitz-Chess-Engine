@@ -1,14 +1,7 @@
 import chess 
 from typing import Protocol
 
-MATE_SCORE = 100_000
-PIECE_VALUES = {
-    chess.PAWN: 100, 
-    chess.KNIGHT: 320, 
-    chess.BISHOP: 330, 
-    chess.ROOK: 500, 
-    chess.QUEEN: 900,
-}
+from engine_files.constants import MATE_SCORE, PIECE_VALUES
 
 class Evaluator(Protocol):
     def evaluate(self, board: chess.Board) -> int: 

@@ -1,6 +1,6 @@
 import chess 
 
-from engine_files.evaluation import PIECE_VALUES
+from engine_files.constants import PIECE_VALUES
 
 def order_moves(board):
     # return sorted(
