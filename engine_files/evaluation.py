@@ -1,4 +1,5 @@
 import chess 
+from typing import Protocol
 
 MATE_SCORE = 100_000
 PIECE_VALUES = {
@@ -9,20 +10,32 @@ PIECE_VALUES = {
     chess.QUEEN: 900,
 }
 
-def material_score(board):
-    return sum(
-        v * (chess.popcount(board.pieces_mask(pt, chess.WHITE))
-             - chess.popcount(board.pieces_mask(pt, chess.BLACK)))
-        for pt, v in PIECE_VALUES.items()
-    )
+class Evaluator(Protocol):
+    def evaluate(self, board: chess.Board) -> int: 
+        ...
 
-def evaluate_board(board):
-    if not any(board.generate_legal_moves()):
-        if not board.is_check():
+class MaterialEvalutor:
+    def evaluate(self, board: chess.Board) -> int:
+        if not any(board.generate_legal_moves()):
+            if not board.is_check():
+                return 0 
+            
+            return -MATE_SCORE if board.turn == chess.WHITE else MATE_SCORE
+
+        if board.is_insufficient_material():
             return 0 
-        return -MATE_SCORE if board.turn == chess.WHITE else MATE_SCORE
+        
+        return self._material_score(board)
 
-    if board.is_insufficient_material():
-        return 0 
-    
-    return material_score(board)
+    @staticmethod
+    def _material_score(board: chess.Board) -> int:
+        return sum(
+            value * (
+                chess.popcount(board.pieces_mask(piece_type, chess.WHITE))
+                - chess.popcount(board.pieces_mask(piece_type, chess.BLACK))
+            )
+            for piece_type, value in PIECE_VALUES.items()
+        )
+
+# --- Backward compatibility alias --- # 
+evaluate_board = MaterialEvalutor().evaluate
