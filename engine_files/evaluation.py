@@ -7,7 +7,7 @@ class Evaluator(Protocol):
     def evaluate(self, board: chess.Board) -> int: 
         ...
 
-class MaterialEvalutor:
+class MaterialEvaluator:
     def evaluate(self, board: chess.Board) -> int:
         if not any(board.generate_legal_moves()):
             if not board.is_check():
@@ -31,4 +31,4 @@ class MaterialEvalutor:
         )
 
 # --- Backward compatibility alias --- # 
-evaluate_board = MaterialEvalutor().evaluate
+evaluate_board = MaterialEvaluator().evaluate

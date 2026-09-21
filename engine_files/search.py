@@ -1,35 +1,46 @@
 import chess
+from dataclasses import dataclass 
+from collections.abc import Callable
 
-from engine_files.evaluation import Evaluator, MaterialEvalutor
+from engine_files.evaluation import Evaluator, MaterialEvaluator
 from engine_files.move_ordering import order_moves
 
 INF = float("inf")
 
+@dataclass(frozen=True, slots=True)
+class SearchConfig: 
+    depth: int = 2 
+    log_moves: bool = False 
+    log_nodes: bool = False
+
 class Searcher: 
-    def __init__(self, depth=2, log_moves=False, log_nodes=False, evaluator: Evaluator | None = None):
-        self.depth = depth
-        self.log_moves = log_moves
-        self.log_nodes = log_nodes
-        self.evaluator = (
-            evaluator if evaluator is not None else MaterialEvalutor()
-        )
-        self._evaluate = self.evaluator.evaluate
+    def __init__(
+        self,
+        evaluator: Evaluator,
+        log: Callable[[str], None],
+        config: SearchConfig = SearchConfig(),      
+    ):
+        self.config = config 
+        self._log = log
         self.nodes = 0
+
+        self._evaluate = evaluator.evaluate
+        
 
     def find_best_move(self, board):
         self.nodes = 0
         best_move = None
-        best_score = INF if board.turn == chess.BLACK else -INF
 
         is_black_to_move = board.turn == chess.BLACK
+        best_score = INF if is_black_to_move else -INF
 
         for move in order_moves(board): 
             board.push(move)
-            move_score = self._alpha_beta(board, self.depth - 1)
+            move_score = self._alpha_beta(board, self.config.depth - 1)
             board.pop()
 
-            if self.log_moves:
-                print(f"{move} -> {move_score}")
+            if self.config.log_moves:
+                self._log(f"{move} -> {move_score}")
 
             if is_black_to_move: 
                 if move_score < best_score:
@@ -40,8 +51,8 @@ class Searcher:
                     best_score = move_score
                     best_move = move 
 
-        if self.log_nodes: 
-            print(f"Nodes searched: {self.nodes}")
+        if self.config.log_nodes: 
+            self._log(f"Nodes searched: {self.nodes}")
 
         return best_move
 
@@ -116,6 +127,14 @@ class Searcher:
             return minimum_score_seen
 
 
-# --- Backward compatibility wrapper for engine.py and benchmarking.py ---# 
+# --- Backward compatibility wrapper for engine.py and benchmarking.py and tests ---# 
 def find_best_move(board, depth=2, log_moves=False, log_nodes=False):
-    return Searcher(depth, log_moves, log_nodes).find_best_move(board)
+    return Searcher(
+        evaluator=MaterialEvaluator(),
+        log=print,
+        config=SearchConfig(
+            depth=depth,
+            log_moves=log_moves,
+            log_nodes=log_nodes,
+        ),
+    ).find_best_move(board)
