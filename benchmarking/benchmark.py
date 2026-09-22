@@ -1,14 +1,11 @@
 import csv 
-import io 
-import re 
 import time
-from contextlib import redirect_stdout
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 import chess 
 
-from engine_files.search import find_best_move
+from engine_files import MaterialEvaluator, Searcher, SearchConfig
 
 RESULTS_FILE = Path(__file__).parent/ "results.csv"
 
@@ -24,14 +21,6 @@ BENCHMARK_POSITIONS = [
         "depths": [2, 3, 4],
     },
 ]
-
-def extract_node_count(output):
-    match = re.search(r"Nodes searched:\s*(\d+)", output)
-
-    if match is None:
-        raise ValueError("Could not find node count in engine output.")
-
-    return int(match.group(1))
 
 def append_results(result):
     file_exists = RESULTS_FILE.exists() 
@@ -67,21 +56,14 @@ def run_benchmark():
         for depth in position["depths"]:
             board = chess.Board(fen)
 
-            output = io.StringIO()
+            searcher = Searcher(MaterialEvaluator(), log=lambda _: None, config=SearchConfig(depth=depth))
 
             start_time = time.perf_counter() 
 
-            with redirect_stdout(output):
-                best_move = find_best_move(
-                    board, 
-                    depth=depth, 
-                    log_moves=False, 
-                    log_nodes=True,
-                )
-
+            best_move = searcher.find_best_move(board)
             elapsed_time = time.perf_counter() - start_time
 
-            nodes = extract_node_count(output.getvalue())
+            nodes = searcher.nodes 
             nodes_per_second = nodes / elapsed_time
 
             result = {
