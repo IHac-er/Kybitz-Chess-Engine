@@ -27,8 +27,24 @@ BENCHMARK_POSITIONS = [
         "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
     },
     {
+        "category": "quiet_middlegame",
+        "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2N1PN2/PP1B1PPP/R2Q1RK1 w - - 0 9",
+    },
+    {
         "category": "tactical_middlegame",
-        "fen": "2r1qk2/1B2NPbQ/b1n5/ppppR3/P1PP2P1/6p1/1P4r1/5K1R w - - 3 34",
+        "fen": "3r1r1k/1p3p1p/p2p4/4n1NN/6bQ/1BPq4/P3p1PP/1R5K w - - 0 1",
+    },
+    {
+        "category": "open_middlegame",
+        "fen": "r2q1rk1/1b1nbppp/p2p1n2/1p2p3/4P3/1BN2N2/PPP2PPP/R1BQR1K1 w - - 0 12",
+    },
+    {
+        "category": "endgame",
+        "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+    },
+    {
+        "category": "draw_stalemate_adjacent",
+        "fen": "7k/8/8/8/8/8/8/K6B w - - 0 1",
     },
 ]
 
