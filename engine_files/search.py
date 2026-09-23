@@ -9,7 +9,7 @@ INF = float("inf")
 
 @dataclass(frozen=True, slots=True)
 class SearchConfig: 
-    depth: int = 2 
+    depth: int = 3
     log_moves: bool = False 
     log_nodes: bool = False
 
