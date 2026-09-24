@@ -84,12 +84,6 @@ class Searcher:
 
                 board.pop() 
 
-                # if score > max_best:
-                #     max_best = score
-
-                #     if max_best > alpha: 
-                #         alpha = max_best
-
                 max_best = max(max_best, score)
                 alpha = max(alpha, max_best)
 
@@ -112,12 +106,6 @@ class Searcher:
                 )
 
                 board.pop() 
-
-                # if score < min_best:
-                #     min_best = score
-
-                #     if min_best < beta: 
-                #         beta = min_best
 
                 min_best = min(min_best, score)
                 beta = min(beta, min_best)

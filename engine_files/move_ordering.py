@@ -3,11 +3,6 @@ import chess
 from engine_files.constants import PIECE_VALUES
 
 def order_moves(board: chess.Board) -> list[chess.Move]:
-    # return sorted(
-    #     board.legal_moves, 
-    #     key=lambda move: _move_order_score(board, move),
-    #     reverse=True,
-    # )
     moves = list(board.legal_moves)
 
     moves.sort(
