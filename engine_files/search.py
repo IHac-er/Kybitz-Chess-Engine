@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from collections.abc import Callable
 
 from engine_files.evaluation import Evaluator, MaterialEvaluator
-from engine_files.move_ordering import order_moves
+from engine_files.move_ordering import order_moves, order_captures
 
 INF = float("inf")
 
@@ -67,7 +67,9 @@ class Searcher:
         self.nodes += 1 
 
         if depth == 0 or board.is_game_over(): 
-            return self._evaluate(board)
+            if board.turn == chess.WHITE: 
+                return self._quiescence(board, alpha, beta)
+            return -self._quiescence(board, -beta, -alpha)
 
         if board.turn == chess.WHITE: 
             max_best = -INF
@@ -114,3 +116,32 @@ class Searcher:
                     break
 
             return min_best
+
+    def _quiescence(
+            self, board: chess.Board, alpha: float = -INF, beta: float = INF
+        ) -> float:
+        self.nodes += 1 
+
+        stand_pat = self._evaluate(board)
+        if board.turn == chess.BLACK:
+            stand_pat = -stand_pat
+
+        if stand_pat >= beta: 
+            return beta 
+
+        if stand_pat > alpha: 
+            alpha = stand_pat
+
+        for move in order_captures(board):
+            board.push(move)
+            score = -self._quiescence(board, -beta, -alpha)
+            board.pop()
+
+            if score >= beta: 
+                return beta 
+
+            if score > alpha: 
+                alpha = score 
+
+        return alpha
+    

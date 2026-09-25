@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 
 future_feat.txt
+test.py

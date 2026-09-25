@@ -12,6 +12,13 @@ def order_moves(board: chess.Board) -> list[chess.Move]:
 
     return moves
 
+def order_captures(board: chess.Board) -> list[chess.Move]:
+    return sorted(
+        board.generate_legal_captures(),
+        key=lambda move: _capture_score(board, move),
+        reverse=True 
+    )
+
 def _capture_score(board: chess.Board, move: chess.Move) -> int:
     attacker_value = PIECE_VALUES.get(
         board.piece_type_at(move.from_square),
