@@ -1,16 +1,11 @@
 <div align="center">
-  <img src="logo.png" alt="KyBitz Chess Engine Logo" width="100">
+  <img src="logo.png" alt="KyBitz Chess Engine Logo" width="250">
 
   <h3>KyBitz Chess Engine</h3>
 
   A free UCI chess engine (under development)
-  <br> <br>
-  [Report bug][issue-link]
-  ·
-  [Open a discussion][discussions-link]
-  <br>
+  <br><br> 
   ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-  [![License: GPL v3](https://shields.io)](https://gnu.org)
   ![Status](https://img.shields.io/badge/Status-Active-success)
 </div>
 
