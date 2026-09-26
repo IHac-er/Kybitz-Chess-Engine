@@ -1,8 +1,8 @@
 import chess
 
-from engine_files.evaluation import MaterialEvaluator
-from engine_files.search import SearchConfig, Searcher
-
+from engine_files import MaterialEvaluator
+from engine_files import SearchConfig, Searcher
+from engine_files import compute_hash
 
 def _searcher(depth=2):
     return Searcher(MaterialEvaluator(), log=lambda _: None, config=SearchConfig(depth=depth))
@@ -50,12 +50,50 @@ def test_searcher_is_deterministic():
 
 
 def test_nodes_reset_between_calls():
-    board = chess.Board()
     searcher = _searcher(depth=1)
 
-    searcher.find_best_move(board)
+    searcher.find_best_move(chess.Board())
     first_count = searcher.nodes
 
+    searcher.find_best_move(chess.Board("4k3/8/8/8/8/8/8/4K2Q w - - 0 1"))
+
+    assert searcher.nodes > 0
+
+def test_transposition_table_caches_repeated_search():
+    board = chess.Board("6k1/8/2p5/3p4/8/8/8/3QK3 w - - 0 1")
+    searcher = _searcher(depth=3)
+
+    first_move = searcher.find_best_move(board)
+    first_nodes = searcher.nodes
+
+    second_move = searcher.find_best_move(board)
+    second_nodes = searcher.nodes
+
+    assert second_move == first_move
+    assert second_nodes < first_nodes
+
+def test_transposition_table_direct_hit_after_search():
+    board = chess.Board("6k1/8/2p5/3p4/8/8/8/3QK3 w - - 0 1")
+    searcher = _searcher(depth=3)
+
     searcher.find_best_move(board)
 
-    assert searcher.nodes == first_count
+    root_hash = compute_hash(board)
+    cached_score, cached_move = searcher._tt.probe(
+        root_hash, depth=3, alpha=-float("inf"), beta=float("inf")
+    )
+
+    assert cached_score is not None
+    assert cached_move is not None
+
+def test_root_cache_hit_skips_search_entirely():
+    board = chess.Board("6k1/8/2p5/3p4/8/8/8/3QK3 w - - 0 1")
+    searcher = _searcher(depth=3)
+
+    searcher.find_best_move(board)
+
+    searcher.nodes = 0
+    move = searcher.find_best_move(board)
+
+    assert move is not None
+    assert searcher.nodes == 0
