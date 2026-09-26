@@ -55,11 +55,3 @@ class MaterialEvaluator:
                 score -= value
 
         return score
-    
-        # return sum(
-        #     value * (
-        #         chess.popcount(board.pieces_mask(piece_type, chess.WHITE))
-        #         - chess.popcount(board.pieces_mask(piece_type, chess.BLACK))
-        #     )
-        #     for piece_type, value in PIECE_VALUES.items()
-        # )
