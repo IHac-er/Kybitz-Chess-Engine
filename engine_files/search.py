@@ -30,6 +30,7 @@ class Searcher:
         self.nodes: int = 0
         self._tt = TranspositionTable() 
         self.hash: int = 0 
+        self.completed_depth: int = 0
 
         self._evaluate = evaluator.evaluate
 
@@ -50,6 +51,7 @@ class Searcher:
             depth_best_move = self._search_root(board, current_depth)
             if depth_best_move is not None:
                 overall_best_move = depth_best_move
+                self.completed_depth = current_depth
 
         if self.config.log_nodes:
             self._log(f"Nodes searched: {self.nodes}")
