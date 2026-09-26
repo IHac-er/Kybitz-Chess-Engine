@@ -1,7 +1,7 @@
 <div align="center">
   <img src="logo.png" alt="KyBitz Chess Engine Logo" width="250">
 
-  <h3>KyBitz Chess Engine</h3>
+  <h2>KyBitz Chess Engine</h2>
 
   A free UCI chess engine (under development)
   <br><br> 
