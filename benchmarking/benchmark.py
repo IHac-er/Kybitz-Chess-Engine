@@ -50,7 +50,11 @@ BENCHMARK_POSITIONS = [
 
 def run_position(position: dict, label: str) -> dict:
     board = chess.Board(position["fen"])
-    searcher = Searcher(MaterialEvaluator(), log=lambda _: None, config=SearchConfig())
+    searcher = Searcher(
+        MaterialEvaluator(),
+        log=lambda _: None,
+        config=SearchConfig(time_limit=3.0, min_depth=4),
+    )
 
     start_time = time.perf_counter()
     best_move = searcher.find_best_move(board)
@@ -64,7 +68,7 @@ def run_position(position: dict, label: str) -> dict:
         "label": label,
         "category": position["category"],
         "fen": position["fen"],
-        "depth": SearchConfig().depth,
+        "depth": searcher.completed_depth,
         "best_move": best_move.uci() if best_move else None,
         "time_seconds": f"{elapsed_time:.6f}",
         "nodes": nodes,
