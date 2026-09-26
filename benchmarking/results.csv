@@ -41,3 +41,9 @@ date,label,category,fen,depth,best_move,time_seconds,nodes,nodes_per_second
 2026-09-26,Testing Time-bound iterative deepening,open_middlegame,r2q1rk1/1b1nbppp/p2p1n2/1p2p3/4P3/1BN2N2/PPP2PPP/R1BQR1K1 w - - 0 12,4,f3d2,10.242562,211617,20660.55
 2026-09-26,Testing Time-bound iterative deepening,endgame,1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1,8,c1c8,6.905882,102597,14856.47
 2026-09-26,Testing Time-bound iterative deepening,draw_stalemate_adjacent,7k/8/8/8/8/8/8/K6B w - - 0 1,1000,h1a8,0.834043,20000,23979.59
+2026-09-26,Testing subtle changes in time limit of iterative deepening,opening,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,5,g1h3,6.819017,98497,14444.46
+2026-09-26,Testing subtle changes in time limit of iterative deepening,quiet_middlegame,r1bq1rk1/pp2bppp/2n1pn2/3p4/3P4/2N1PN2/PP1B1PPP/R2Q1RK1 w - - 0 9,4,f3g5,5.035533,115181,22873.65
+2026-09-26,Testing subtle changes in time limit of iterative deepening,tactical_middlegame,3r1r1k/1p3p1p/p2p4/4n1NN/6bQ/1BPq4/P3p1PP/1R5K w - - 0 1,4,g5f7,7.207258,142816,19815.58
+2026-09-26,Testing subtle changes in time limit of iterative deepening,open_middlegame,r2q1rk1/1b1nbppp/p2p1n2/1p2p3/4P3/1BN2N2/PPP2PPP/R1BQR1K1 w - - 0 12,4,f3d2,9.804973,211617,21582.62
+2026-09-26,Testing subtle changes in time limit of iterative deepening,endgame,1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1,7,c1c8,3.896390,60491,15524.88
+2026-09-26,Testing subtle changes in time limit of iterative deepening,draw_stalemate_adjacent,7k/8/8/8/8/8/8/K6B w - - 0 1,64,h1a8,0.049424,1280,25898.61

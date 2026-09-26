@@ -53,7 +53,7 @@ def run_position(position: dict, label: str) -> dict:
     searcher = Searcher(
         MaterialEvaluator(),
         log=lambda _: None,
-        config=SearchConfig(time_limit=5.0, min_depth=4),
+        config=SearchConfig(time_limit=3.0, min_depth=4),
     )
 
     start_time = time.perf_counter()

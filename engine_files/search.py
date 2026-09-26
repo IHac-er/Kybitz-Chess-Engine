@@ -40,7 +40,7 @@ class Searcher:
 
         overall_best_move: chess.Move | None = None
         start_time = time.perf_counter()
-        max_depth = self.config.depth if self.config.time_limit is None else 1_000
+        max_depth = self.config.depth if self.config.time_limit is None else 64
 
         for current_depth in range(1, max_depth + 1):
             if self.config.time_limit is not None and current_depth > self.config.min_depth:
