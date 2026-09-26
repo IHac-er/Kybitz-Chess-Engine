@@ -135,3 +135,22 @@ KING_EG = [
 def pst_value(table: list[int], square: chess.Square, color: bool) -> int:
     index = square if color == chess.BLACK else square ^ 56
     return table[index]
+
+PHASE_WEIGHTS = {
+    chess.KNIGHT: 1,
+    chess.BISHOP: 1,
+    chess.ROOK: 2,
+    chess.QUEEN: 4,
+}
+
+MAX_PHASE = 24
+
+def game_phase(board: chess.Board) -> int:
+    phase = 0
+    for piece_type, weight in PHASE_WEIGHTS.items():
+        count = len(board.pieces(piece_type, chess.WHITE)) + len(board.pieces(piece_type, chess.BLACK))
+        phase += count * weight
+    return min(phase, MAX_PHASE)
+
+def tapered_value(mg_value: int, eg_value: int, phase: int) -> int:
+    return (mg_value * phase + eg_value * (MAX_PHASE - phase)) // MAX_PHASE
