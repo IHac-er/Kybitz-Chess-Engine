@@ -29,55 +29,110 @@ class Searcher:
         self.hash: int = 0 
 
         self._evaluate = evaluator.evaluate
-        
 
     def find_best_move(self, board: chess.Board) -> chess.Move | None:
         self.nodes = 0
         self.hash = compute_hash(board)
+
+        overall_best_move: chess.Move | None = None
+
+        for current_depth in range(1, self.config.depth + 1):
+            depth_best_move = self._search_root(board, current_depth)
+            if depth_best_move is not None:
+                overall_best_move = depth_best_move
+
+        if self.config.log_nodes:
+            self._log(f"Nodes searched: {self.nodes}")
+
+        return overall_best_move
+
+    def _search_root(self, board: chess.Board, depth: int) -> chess.Move | None:
         alpha, beta = -INF, INF
-        original_alpha = alpha 
 
         is_black_to_move = board.turn == chess.BLACK
         best_score = INF if is_black_to_move else -INF
         best_move: chess.Move | None = None
 
-        cached_score, tt_move = self._tt.probe(self.hash, self.config.depth, alpha, beta)
+        cached_score, tt_move = self._tt.probe(self.hash, depth, alpha, beta)
         if cached_score is not None and tt_move is not None:
-            if self.config.log_nodes:
-                self._log(f"Nodes searched: {self.nodes}")
             return tt_move
-        
+
         moves = order_moves(board)
         if tt_move in moves:
             moves.remove(tt_move)
             moves.insert(0, tt_move)
 
-        for move in moves: 
+        for move in moves:
             delta = compute_delta(board, move)
             board.push(move)
             self.hash ^= delta
-            move_score = self._alpha_beta(board, self.config.depth - 1)
+            move_score = self._alpha_beta(board, depth - 1)
             self.hash ^= delta
             board.pop()
 
             if self.config.log_moves:
                 self._log(f"{move} -> {move_score}")
 
-            if is_black_to_move: 
+            if is_black_to_move:
                 if move_score < best_score:
-                    best_score = move_score 
+                    best_score = move_score
                     best_move = move
-            else: 
+            else:
                 if move_score > best_score:
                     best_score = move_score
-                    best_move = move 
+                    best_move = move
 
-        self._tt.store(self.hash, self.config.depth, best_score, TTFlag.EXACT, best_move)
-        
-        if self.config.log_nodes: 
-            self._log(f"Nodes searched: {self.nodes}")
+        self._tt.store(self.hash, depth, best_score, TTFlag.EXACT, best_move)
 
         return best_move
+
+    # def find_best_move(self, board: chess.Board) -> chess.Move | None:
+    #     self.nodes = 0
+    #     self.hash = compute_hash(board)
+    #     alpha, beta = -INF, INF
+    #     original_alpha = alpha 
+
+    #     is_black_to_move = board.turn == chess.BLACK
+    #     best_score = INF if is_black_to_move else -INF
+    #     best_move: chess.Move | None = None
+
+    #     cached_score, tt_move = self._tt.probe(self.hash, self.config.depth, alpha, beta)
+    #     if cached_score is not None and tt_move is not None:
+    #         if self.config.log_nodes:
+    #             self._log(f"Nodes searched: {self.nodes}")
+    #         return tt_move
+        
+    #     moves = order_moves(board)
+    #     if tt_move in moves:
+    #         moves.remove(tt_move)
+    #         moves.insert(0, tt_move)
+
+    #     for move in moves: 
+    #         delta = compute_delta(board, move)
+    #         board.push(move)
+    #         self.hash ^= delta
+    #         move_score = self._alpha_beta(board, self.config.depth - 1)
+    #         self.hash ^= delta
+    #         board.pop()
+
+    #         if self.config.log_moves:
+    #             self._log(f"{move} -> {move_score}")
+
+    #         if is_black_to_move: 
+    #             if move_score < best_score:
+    #                 best_score = move_score 
+    #                 best_move = move
+    #         else: 
+    #             if move_score > best_score:
+    #                 best_score = move_score
+    #                 best_move = move 
+
+    #     self._tt.store(self.hash, self.config.depth, best_score, TTFlag.EXACT, best_move)
+        
+    #     if self.config.log_nodes: 
+    #         self._log(f"Nodes searched: {self.nodes}")
+
+    #     return best_move
 
     def _alpha_beta(
             self,
