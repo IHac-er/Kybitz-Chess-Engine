@@ -97,3 +97,43 @@ def test_root_cache_hit_skips_search_entirely():
 
     assert move is not None
     assert searcher.nodes == 0
+
+def test_time_budget_completes_min_depth_even_if_time_exceeded():
+    board = chess.Board()
+    searcher = Searcher(
+        MaterialEvaluator(),
+        log=lambda _: None,
+        config=SearchConfig(time_limit=0.0, min_depth=4),
+    )
+
+    move = searcher.find_best_move(board)
+
+    assert move is not None
+
+def test_time_budget_stops_after_min_depth_when_time_exceeded():
+    board = chess.Board()
+    searcher = Searcher(
+        MaterialEvaluator(),
+        log=lambda _: None,
+        config=SearchConfig(time_limit=0.0, min_depth=2),
+    )
+
+    searcher.find_best_move(board)
+
+    # depth 3+ should never have been attempted, so no depth-3 entry
+    # should exist for this exact root position in the TT.
+    cached_score, _ = searcher._tt.probe(searcher.hash, depth=3, alpha=-float("inf"), beta=float("inf"))
+    assert cached_score is None
+
+def test_time_budget_none_ignores_time_limit_fields_uses_fixed_depth():
+    board = chess.Board()
+    searcher = Searcher(
+        MaterialEvaluator(),
+        log=lambda _: None,
+        config=SearchConfig(depth=2, time_limit=None),
+    )
+
+    searcher.find_best_move(board)
+
+    cached_score, _ = searcher._tt.probe(searcher.hash, depth=2, alpha=-float("inf"), beta=float("inf"))
+    assert cached_score is not None
