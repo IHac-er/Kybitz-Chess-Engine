@@ -2,8 +2,10 @@ import chess
 from dataclasses import dataclass 
 from collections.abc import Callable
 
-from engine_files.evaluation import Evaluator, MaterialEvaluator
+from engine_files.evaluation import Evaluator
 from engine_files.move_ordering import order_moves, order_captures
+from engine_files.transposition_table import TranspositionTable, TTFlag
+from engine_files.zobrist import compute_hash, compute_delta
 
 INF = float("inf")
 
@@ -23,20 +25,39 @@ class Searcher:
         self.config = config 
         self._log = log
         self.nodes: int = 0
+        self._tt = TranspositionTable() 
+        self.hash: int = 0 
 
         self._evaluate = evaluator.evaluate
         
 
     def find_best_move(self, board: chess.Board) -> chess.Move | None:
         self.nodes = 0
-        best_move: chess.Move | None = None
+        self.hash = compute_hash(board)
+        alpha, beta = -INF, INF
+        original_alpha = alpha 
 
         is_black_to_move = board.turn == chess.BLACK
         best_score = INF if is_black_to_move else -INF
+        best_move: chess.Move | None = None
 
-        for move in order_moves(board): 
+        cached_score, tt_move = self._tt.probe(self.hash, self.config.depth, alpha, beta)
+        if cached_score is not None and tt_move is not None:
+            if self.config.log_nodes:
+                self._log(f"Nodes searched: {self.nodes}")
+            return tt_move
+        
+        moves = order_moves(board)
+        if tt_move in moves:
+            moves.remove(tt_move)
+            moves.insert(0, tt_move)
+
+        for move in moves: 
+            delta = compute_delta(board, move)
             board.push(move)
+            self.hash ^= delta
             move_score = self._alpha_beta(board, self.config.depth - 1)
+            self.hash ^= delta
             board.pop()
 
             if self.config.log_moves:
@@ -51,6 +72,8 @@ class Searcher:
                     best_score = move_score
                     best_move = move 
 
+        self._tt.store(self.hash, self.config.depth, best_score, TTFlag.EXACT, best_move)
+        
         if self.config.log_nodes: 
             self._log(f"Nodes searched: {self.nodes}")
 
@@ -66,6 +89,12 @@ class Searcher:
 
         self.nodes += 1 
 
+        original_alpha = alpha 
+        original_beta = beta
+        cached_score, tt_move = self._tt.probe(self.hash, depth, alpha, beta)
+        if cached_score is not None: 
+            return cached_score
+
         if depth == 0 or board.is_game_over(): 
             if board.turn == chess.WHITE: 
                 return self._quiescence(board, alpha, beta)
@@ -73,9 +102,17 @@ class Searcher:
 
         if board.turn == chess.WHITE: 
             max_best = -INF
+            best_move_found = None
 
-            for move in order_moves(board):
+            moves = order_moves(board)
+            if tt_move in moves: 
+                moves.remove(tt_move)
+                moves.insert(0, tt_move)
+
+            for move in moves: 
+                delta = compute_delta(board, move)
                 board.push(move)
+                self.hash ^= delta
 
                 score = self._alpha_beta(
                     board, 
@@ -84,21 +121,40 @@ class Searcher:
                     beta
                 )
 
+                self.hash ^= delta
                 board.pop() 
 
-                max_best = max(max_best, score)
+                if score > max_best:
+                    max_best = score 
+                    best_move_found = move
                 alpha = max(alpha, max_best)
 
                 if beta <= alpha: 
                     break 
 
+            if max_best >= beta: 
+                flag = TTFlag.LOWERBOUND
+            elif max_best <= original_alpha:
+                flag = TTFlag.UPPERBOUND
+            else: 
+                flag = TTFlag.EXACT
+            self._tt.store(self.hash, depth, max_best, flag, best_move_found)
+
             return max_best
 
         else: 
             min_best = INF
+            best_move_found = None 
 
-            for move in order_moves(board): 
+            moves = order_moves(board)
+            if tt_move in moves: 
+                moves.remove(tt_move)
+                moves.insert(0, tt_move)
+
+            for move in moves: 
+                delta = compute_delta(board, move)
                 board.push(move)
+                self.hash ^= delta
 
                 score = self._alpha_beta(
                     board, 
@@ -107,13 +163,24 @@ class Searcher:
                     beta
                 )
 
+                self.hash ^= delta 
                 board.pop() 
 
-                min_best = min(min_best, score)
+                if score < min_best: 
+                    min_best = score 
+                    best_move_found = move
                 beta = min(beta, min_best)
 
                 if beta <= alpha: 
                     break
+
+            if min_best <= alpha: 
+                flag = TTFlag.UPPERBOUND
+            elif min_best >= original_beta:
+                flag = TTFlag.LOWERBOUND
+            else: 
+                flag = TTFlag.EXACT
+            self._tt.store(self.hash, depth, min_best, flag, best_move_found)
 
             return min_best
 
