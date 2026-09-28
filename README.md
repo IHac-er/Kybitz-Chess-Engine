@@ -87,7 +87,7 @@ Unit tests cover every module in isolation (evaluation, move ordering, search be
 
 ## Contributing
 
-This is a solo learning project, but not a closed one. If you'd like to help push the engine's search or evaluation forward — killer moves, null-move pruning, pawn structure scoring, or anything on the roadmap above or beyong, open an issue or a PR. Bug reports and benchmark results on positions where the engine misbehaves are just as welcome as code.
+This is a solo learning project, but not a closed one. If you'd like to help push the engine's search or evaluation forward; killer moves, null-move pruning, pawn structure scoring, or anything on the roadmap above or beyong, open an issue or a PR. Bug reports and benchmark results on positions where the engine misbehaves are just as welcome as code.
 
 ## License
 
@@ -101,4 +101,4 @@ If this project is interesting to you, a ⭐ genuinely helps.
 
 ---
 
-> **A note on reuse:** contributions that improve the engine's search or evaluation, or usage of KyBitz as a component in your own application (calling into it, wrapping it, building on top of it), are welcome and appreciated. Copying the source wholesale to ship as a separate, unmodified "new" engine is not what this license is meant to enable — contribute back, or build *with* it, rather than *around* it. Thank you for understanding. 
+> **A note on reuse:** contributions that improve the engine's search or evaluation, or usage of KyBitz as a component in your own application (calling into it, wrapping it, building on top of it), are welcome and appreciated. Copying the source wholesale to ship as a separate, unmodified "new" engine is not what this license is meant to enable. Contribute back, or build *with* it, rather than *around* it. Thank you for understanding. 
